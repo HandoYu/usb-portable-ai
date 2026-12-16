@@ -1,0 +1,13 @@
+# 大文件与运行时文件（只放 U 盘，不进仓库）
+*.gguf
+*.exe
+*.msi
+AI工具/
+AI模型/
+portable-data/
+.lmstudio/
+
+# 系统杂项
+Thumbs.db
+Desktop.ini
+*.tmp
