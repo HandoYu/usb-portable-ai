@@ -6,8 +6,29 @@
    - 会弹出一个黑色窗口自动准备环境，首次约 10~60 秒，不用关它，
      等 LM Studio 自己打开后黑窗会自动消失。
    - 如果 Windows 提示“Windows 已保护你的电脑”，点“更多信息”→“仍要运行”。
-3. LM Studio 打开后：左侧 Library 能看到 qwen3-4b-instruct-2507；
-   左侧 Chat → 底部选模型 → Load → 开始聊天。
+3. LM Studio 打开后：左侧 Library 能看到 qwen3-4b-instruct-2507（2.5 GB），
+   右下角模型目录应为 <盘符>:\AI模型；
+   左侧 Chat → 底部选 Qwen3-4B-Instruct-2507 → Load →
+   加载窗口保持默认（Context Length 8192、GPU Offload 36）→ Load Model → 开始聊天。
+
+【用完怎么退出】
+1. 先关闭 LM Studio：点右上角 ×。如果它只是最小化到托盘，在右下角托盘找到
+   LM Studio 图标 → 右键 → 退出；确认没有在加载模型、没有开着本地服务。
+2. 再安全弹出 U 盘：任务栏右下角“安全删除硬件并弹出媒体”→ 弹出 U 盘
+   （或资源管理器里右键 U 盘 → 弹出），等系统提示“可以安全移除硬件”后再拔。
+   如果提示正在使用，等几秒重试，不要直接硬拔；不要在加载模型时拔 U 盘。
+
+【注意事项】
+- 启动器会占用当前电脑的 C:\Users\<用户名>\.lmstudio（约 4 GB）：
+  首次同步需要 C 盘有 4~5 GB 空闲。
+  · 那台电脑原先没装过 LM Studio：用完可以删掉该文件夹清干净。
+  · 那台电脑本来就有 LM Studio 和自己的模型：用完请把模型目录改回原来的位置。
+- AI-launcher.ps1 不要删，必须和 启动AI.cmd 放在 U 盘根目录同一层；
+  AI工具\portable-data 也不要动。
+- 模型必须保持 AI模型\unsloth\Qwen3-4B-Instruct-2507-GGUF\Qwen3-4B-Instruct-2507-Q4_K_M.gguf
+  这个层级，不要改名或挪平到 AI模型 根目录。
+- 便携包里的引擎是按 NVIDIA/CUDA12 准备的；换到显卡不同的电脑，首次可能需要
+  联网补下对应引擎，建议第一次在能上网的环境使用。没有 NVIDIA 显卡也能用 CPU 跑，只是慢一些。
 
 【说明】
 - 在这台电脑上，也可以直接双击 E:\AI工具\LM Studio\LM Studio.exe 打开（配置已就绪）。
